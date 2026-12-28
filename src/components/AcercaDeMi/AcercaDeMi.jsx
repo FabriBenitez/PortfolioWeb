@@ -2,11 +2,11 @@ import "./AcercaDeMi.css";
 
 const SERVICIOS = [
   {
-    titulo: "Analisis funcional",
+    titulo: "Análisis funcional",
     items: [
       "Relevamiento de requerimientos",
-      "Definicion de flujos y casos de uso",
-      "Bajada tecnica de necesidades reales",
+      "Definición de flujos y casos de uso",
+      "Traducción de necesidades a tareas concretas",
     ],
   },
   {
@@ -14,15 +14,15 @@ const SERVICIOS = [
     items: [
       "Interfaces claras y usables",
       "React y aplicaciones web",
-      "Integracion con APIs",
+      "Integración con APIs",
     ],
   },
   {
     titulo: "Desarrollo backend",
     items: [
       "APIs REST",
-      "Logica de negocio",
-      "Autenticacion y seguridad",
+      "Lógica de negocio",
+      "Autenticación y seguridad",
     ],
   },
   {
@@ -49,7 +49,7 @@ const PROCESO = [
   {
     paso: "03",
     titulo: "Implementar",
-    texto: "Desarrollar una version usable, conectada y facil de iterar.",
+    texto: "Desarrollar una versión usable, conectada y fácil de iterar.",
   },
 ];
 
@@ -65,15 +65,15 @@ export default function AcercaDeMi() {
 
           <div className="acerca__texto-grupo">
             <p className="acerca__texto">
-              Soy analista programador. Me interesa entender primero que problema
-              hay que resolver y despues construir una solucion que sea facil de
-              usar, mantener y explicar.
+              Soy analista programador. Primero me ocupo de entender qué problema
+              hay que resolver y después construyo una solución fácil de usar,
+              mantener y explicar.
             </p>
 
             <p className="acerca__texto">
-              Trabajo en el recorrido completo: analisis, definicion de flujos,
-              frontend, backend y base de datos. Esa mezcla me ayuda a conversar
-              tanto con usuarios como con la parte tecnica del proyecto.
+              También doy clases de programación en secundaria. Enseñar me
+              acostumbró a explicar lo técnico en palabras simples, y eso ayuda
+              cuando hay que ponerse de acuerdo sobre qué construir.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ export default function AcercaDeMi() {
           <header className="acerca__encabezado-servicios">
             <p className="acerca__eyebrow">Servicios</p>
             <h3 id="servicios-titulo" className="acerca__subtitulo">
-              Donde puedo aportar
+              Dónde puedo aportar
             </h3>
           </header>
 
@@ -111,9 +111,9 @@ export default function AcercaDeMi() {
 
           <section className="acerca__proceso" aria-labelledby="proceso-titulo">
             <div className="acerca__proceso-encabezado">
-              <p className="acerca__eyebrow">Como trabajo</p>
+              <p className="acerca__eyebrow">Cómo trabajo</p>
               <h3 id="proceso-titulo" className="acerca__subtitulo">
-                Primero claridad, despues codigo
+                Primero claridad, después código
               </h3>
             </div>
 

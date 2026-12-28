@@ -39,7 +39,7 @@
   color: var(--color-texto);
   font-family: var(--fuente-titulos);
   font-size: 74px;
-  line-height: 0.9;
+  line-height: 1.08;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -243,6 +243,14 @@
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.hero__panel{
+  text-decoration: none;
+}
+
+.hero__panel strong{
+  color: var(--color-texto);
 }
 
 .hero__panel p{

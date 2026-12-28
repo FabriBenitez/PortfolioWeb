@@ -23,7 +23,6 @@
   --espaciado-seccion: 96px;
   --fuente-base: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --fuente-titulos: "Archivo Black", Impact, "Arial Black", sans-serif;
-  --fuente-editorial: "Playfair Display", Georgia, serif;
 
   --color-bg: var(--color-fondo);
   --color-bg-soft: var(--color-fondo-suave);
@@ -147,5 +146,20 @@ a{
 
   .contenedor{
     padding: 0 16px;
+  }
+}
+
+:focus-visible{
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.contacto :focus-visible{
+  outline-color: var(--color-lima);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{
+    scroll-behavior: auto;
   }
 }
