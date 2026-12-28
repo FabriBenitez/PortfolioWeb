@@ -15,7 +15,7 @@ const GRUPOS_TECNOLOGIAS = [
   },
   {
     categoria: "Backend y datos",
-    descripcion: "APIs, logica de negocio, persistencia e integraciones.",
+    descripcion: "APIs, lógica de negocio, persistencia e integraciones.",
     tecnologias: [
       { nombre: "C#", archivo: "/Iconos/csharp.svg" },
       { nombre: ".NET", archivo: "/Iconos/dotnet.svg" },
@@ -28,7 +28,7 @@ const GRUPOS_TECNOLOGIAS = [
   },
   {
     categoria: "Herramientas",
-    descripcion: "Trabajo diario, despliegue, pruebas y documentacion.",
+    descripcion: "Trabajo diario, despliegue, pruebas y documentación.",
     tecnologias: [
       { nombre: "Git", archivo: "/Iconos/git.svg" },
       { nombre: "GitHub", archivo: "/Iconos/Github.svg" },
@@ -49,8 +49,8 @@ export default function Tecnologias() {
           <p className="tecnologias__eyebrow">Habilidades</p>
           <h2 id="tecnologias-titulo" className="tecnologias__titulo">Mi stack de trabajo</h2>
           <p className="tecnologias__descripcion">
-            Las tecnologias estan agrupadas por uso real dentro de un proyecto:
-            interfaz, backend, datos, integraciones y herramientas de trabajo.
+            Las herramientas que uso en mis proyectos, agrupadas por la parte del
+            trabajo que resuelven.
           </p>
         </header>
 
@@ -66,7 +66,7 @@ export default function Tecnologias() {
                 {grupo.tecnologias.map((tecnologia) => (
                   <li key={tecnologia.nombre} className="tecnologias__item">
                     <span className="tecnologias__icono-wrap" aria-hidden="true">
-                      <img className="tecnologias__icono" src={tecnologia.archivo} alt="" />
+                      <img className="tecnologias__icono" src={tecnologia.archivo} alt="" loading="lazy" />
                     </span>
                     <span className="tecnologias__nombre">{tecnologia.nombre}</span>
                   </li>

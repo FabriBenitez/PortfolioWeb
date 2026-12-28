@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__contenedor">
         <p className="footer__texto">
-          © {new Date().getFullYear()} Benitez Marcelo Fabricio - Analista Programador
+          © {new Date().getFullYear()} Fabricio Benítez · Analista programador
         </p>
 
         <div className="footer__links">

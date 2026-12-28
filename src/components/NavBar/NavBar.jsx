@@ -17,17 +17,17 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <nav className="navbar__contenedor" aria-label="Navegacion principal">
+      <nav className="navbar__contenedor" aria-label="Navegación principal">
         <a className="navbar__marca" href="#" aria-label="Ir al inicio">
           <span className="navbar__punto-logo" />
-          <span className="navbar__nombre">Fabri Benitez</span>
+          <span className="navbar__nombre">Fabri Benítez</span>
         </a>
 
         <ul className="navbar__lista-enlaces">
-          <li><a className="navbar__enlace" href="#acerca">Acerca</a></li>
-          <li><a className="navbar__enlace" href="#tecnologias">Habilidades</a></li>
           <li><a className="navbar__enlace" href="#proyectos">Proyectos</a></li>
-          <li><a className="navbar__enlace" href="#certificados">Formacion</a></li>
+          <li><a className="navbar__enlace" href="#acerca">Sobre mí</a></li>
+          <li><a className="navbar__enlace" href="#tecnologias">Habilidades</a></li>
+          <li><a className="navbar__enlace" href="#certificados">Formación</a></li>
           <li><a className="navbar__enlace" href="#contacto">Contacto</a></li>
         </ul>
 
@@ -40,7 +40,7 @@ export default function Navbar() {
             className={`navbar__boton-hamburguesa ${
               menuAbierto ? "navbar__boton-hamburguesa--abierto" : ""
             }`}
-            aria-label={menuAbierto ? "Cerrar menu" : "Abrir menu"}
+            aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuAbierto}
             aria-controls="navbar-menu-mobile"
             onClick={() => setMenuAbierto((v) => !v)}
@@ -56,10 +56,10 @@ export default function Navbar() {
         id="navbar-menu-mobile"
         className={`navbar__menu-mobile ${menuAbierto ? "navbar__menu-mobile--abierto" : ""}`}
       >
-        <a className="navbar__item-mobile" href="#acerca" onClick={cerrarMenu}>Acerca</a>
-        <a className="navbar__item-mobile" href="#tecnologias" onClick={cerrarMenu}>Habilidades</a>
         <a className="navbar__item-mobile" href="#proyectos" onClick={cerrarMenu}>Proyectos</a>
-        <a className="navbar__item-mobile" href="#certificados" onClick={cerrarMenu}>Formacion</a>
+        <a className="navbar__item-mobile" href="#acerca" onClick={cerrarMenu}>Sobre mí</a>
+        <a className="navbar__item-mobile" href="#tecnologias" onClick={cerrarMenu}>Habilidades</a>
+        <a className="navbar__item-mobile" href="#certificados" onClick={cerrarMenu}>Formación</a>
         <a className="navbar__item-mobile" href="#contacto" onClick={cerrarMenu}>Contacto</a>
 
         <a className="navbar__cv-mobile" href="/CV/CV Benitez Marcelo Fabricio.pdf" download onClick={cerrarMenu}>

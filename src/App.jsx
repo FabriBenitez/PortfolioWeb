@@ -14,9 +14,9 @@ function App() {
       <NavBar />
       <main>
         <Hero />
+        <Proyectos />
         <AcercaDeMi />
         <Tecnologias />
-        <Proyectos />
         <Certificados />
         <Contacto />
       </main>
