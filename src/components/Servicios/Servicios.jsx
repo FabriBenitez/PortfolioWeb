@@ -7,9 +7,9 @@ const SERVICIOS = [
     ejemplo: { nombre: "Grizzly", ancla: "#grizzly" },
   },
   {
-    titulo: "Sistemas a medida",
-    texto: "Herramientas para dejar atrás el papel y las planillas en tareas de todos los días.",
-    ejemplo: { nombre: "Lista Estudiante", ancla: "#lista-estudiante" },
+    titulo: "Apps y sistemas a medida",
+    texto: "Herramientas para la web o el celular, pensadas para una tarea concreta.",
+    ejemplo: { nombre: "21K", ancla: "#21k" },
   },
   {
     titulo: "Datos e integraciones",

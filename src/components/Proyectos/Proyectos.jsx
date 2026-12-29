@@ -48,26 +48,6 @@ const CASOS = [
     fondo: "#f3d9d0",
   },
   {
-    id: "lista-estudiante",
-    titulo: "Lista Estudiante",
-    estado: "Prototipo funcional",
-    tipo: "Educación",
-    resumen: "Asistencia escolar desde el celular, en unos 20 segundos por curso.",
-    problema:
-      "También soy docente: pasar lista en papel saca tiempo de clase y después cuesta consultarla.",
-    solucion:
-      "Todos arrancan como presentes y con un toque se marca al que falta. Queda un historial por curso que se puede corregir.",
-    desafio:
-      "Reducir los pasos al mínimo y evitar que se cargue dos veces la asistencia del mismo día.",
-    stack: ["React", "Firebase", "React Router", "CSS"],
-    imagen: "/Proyectos/lista-estudiante.webp",
-    alt: "Pantalla de asistencia con alumnos de ejemplo marcados como presentes y ausentes",
-    formato: "celular",
-    demo: "https://lista-estudiante.vercel.app",
-    accion: "Probar demo",
-    fondo: "#d9e4fb",
-  },
-  {
     id: "21k",
     titulo: "21K",
     estado: "En desarrollo",
