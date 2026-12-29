@@ -133,7 +133,7 @@
 
 .contacto__otros a{
   display: inline-block;
-  padding: 8px 0;
+  padding: 12px 0;
   color: var(--color-texto-invertido);
   font-weight: 700;
 }
@@ -163,5 +163,31 @@
 
   .contacto__titulo{
     font-size: 31px;
+  }
+}
+
+@media (max-width: 560px){
+  .contacto__contenedor{
+    gap: 24px;
+    padding: 28px 16px;
+  }
+
+  .contacto__descripcion{
+    margin-top: 12px;
+  }
+
+  .contacto__motivos{
+    display: grid;
+  }
+
+  .contacto__motivo span{
+    display: flex;
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .contacto__mensaje{
+    min-height: 0;
   }
 }

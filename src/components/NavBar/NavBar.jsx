@@ -16,11 +16,19 @@ export default function Navbar() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 860) setMenuAbierto(false);
+      if (window.innerWidth > 900) setMenuAbierto(false);
+    };
+
+    const onKeyDown = (evento) => {
+      if (evento.key === "Escape") setMenuAbierto(false);
     };
 
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, []);
 
   // Marca en el menú la sección que se está viendo.
@@ -69,7 +77,14 @@ export default function Navbar() {
             Descargar CV
           </a>
 
+          {actual && actual !== "contacto" ? (
+            <a className="navbar__boton-contacto" href="#contacto" onClick={cerrarMenu}>
+              Hablemos
+            </a>
+          ) : null}
+
           <button
+            type="button"
             className={`navbar__boton-hamburguesa ${
               menuAbierto ? "navbar__boton-hamburguesa--abierto" : ""
             }`}

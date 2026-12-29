@@ -1,5 +1,6 @@
 import "./Hero.css";
 import FotoPerfil from "../../assets/foto-perfil.webp";
+import FotoPerfilChica from "../../assets/foto-perfil-320.webp";
 
 export default function Hero() {
   return (
@@ -37,6 +38,8 @@ export default function Hero() {
           <div className="hero__foto-card">
             <img
               src={FotoPerfil}
+              srcSet={`${FotoPerfilChica} 320w, ${FotoPerfil} 800w`}
+              sizes="(max-width: 640px) 96px, 330px"
               width="800"
               height="1000"
               alt="Fabricio Benítez"

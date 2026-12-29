@@ -20,6 +20,7 @@ const CASOS = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "GitHub Actions"],
     imagen: "/Proyectos/pisando-ofertas.webp",
+    imagenChica: "/Proyectos/pisando-ofertas-720.webp",
     alt: "Portada de Pisando Ofertas con el buscador, los talles y la oferta del día",
     formato: "escritorio",
     demo: "https://www.pisandoofertas.com.ar",
@@ -42,6 +43,7 @@ const CASOS = [
       "Que el pago y el pedido no se desincronicen: el estado se actualiza con webhooks de Mercado Pago procesados en el servidor.",
     stack: ["React", "TypeScript", "Supabase", "Mercado Pago", "Sass", "Vitest"],
     imagen: "/Proyectos/grizzly.webp",
+    imagenChica: "/Proyectos/grizzly-720.webp",
     alt: "Catálogo de Grizzly con filtros por categoría, marca y precio",
     formato: "escritorio",
     repo: "https://github.com/FabriBenitez/Grizzly",
@@ -61,6 +63,7 @@ const CASOS = [
       "Probar los recorridos completos sin tocar datos reales: armé un entorno local que levanta la base y usa la app como una persona.",
     stack: ["React Native", "Expo", "TypeScript", "Supabase"],
     imagen: "/Proyectos/21k.webp",
+    imagenChica: "/Proyectos/21k-460.webp",
     alt: "Inicio de 21K con la fecha de la carrera, los kilómetros semanales y el ritmo promedio",
     formato: "celular",
     repo: "https://github.com/FabriBenitez/21K",
@@ -88,6 +91,8 @@ function Caso({ caso }) {
     <img
       className="caso__captura"
       src={caso.imagen}
+      srcSet={`${caso.imagenChica} ${celular ? 460 : 720}w, ${caso.imagen} ${celular ? 560 : 1280}w`}
+      sizes={celular ? "270px" : caso.destacado ? "(max-width: 1120px) 90vw, 990px" : "(max-width: 860px) 90vw, 560px"}
       alt={caso.alt}
       width={celular ? 560 : 1280}
       height={celular ? 1120 : 800}

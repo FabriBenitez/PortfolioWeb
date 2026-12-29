@@ -218,49 +218,6 @@
   }
 }
 
-@media (max-width: 640px){
-  .hero{
-    padding: 34px 16px 56px;
-  }
-
-  .hero__titulo{
-    font-size: 52px;
-  }
-
-  .hero__rol{
-    font-size: 19px;
-  }
-
-  .hero__acciones{
-    align-items: stretch;
-  }
-
-  .hero__boton{
-    width: 100%;
-  }
-
-  .hero__perfil{
-    min-height: 430px;
-    padding: 18px;
-    border-radius: 26px;
-    grid-template-rows: 0 1fr auto;
-  }
-
-
-  .hero__trazo{
-    right: -70px;
-    top: 72px;
-    width: 170px;
-    height: 170px;
-  }
-
-  .hero__foto-card{
-    width: min(260px, 78%);
-    border-width: 6px;
-    border-radius: 24px;
-  }
-}
-
 .hero__panel-accion{
   display: block;
   margin-top: 6px;
@@ -268,4 +225,81 @@
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (max-width: 640px){
+  .hero{
+    padding: 28px 16px 20px;
+  }
+
+  .hero__contenedor{
+    gap: 28px;
+  }
+
+  .hero__contenido{
+    gap: 14px;
+  }
+
+  .hero__titulo{
+    font-size: clamp(42px, 13.4vw, 56px);
+  }
+
+  .hero__rol{
+    font-size: 20px;
+  }
+
+  .hero__descripcion{
+    line-height: 1.6;
+  }
+
+  .hero__acciones{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero__boton{
+    min-height: 50px;
+    font-size: 15px;
+  }
+
+  /* La foto pasa a una ficha chica: los proyectos quedan a un gesto */
+  .hero__perfil{
+    min-height: 0;
+    padding: 12px;
+    grid-template-columns: 96px 1fr;
+    grid-template-rows: auto;
+    gap: 16px;
+    align-items: center;
+    border-radius: 22px;
+    background: var(--color-superficie-fuerte);
+    box-shadow: none;
+  }
+
+  .hero__trazo{
+    display: none;
+  }
+
+  .hero__foto-card{
+    grid-row: 1;
+    width: 96px;
+    align-self: center;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  .hero__panel{
+    grid-row: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .hero__panel p{
+    margin-top: 4px;
+    line-height: 1.45;
+  }
 }

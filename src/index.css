@@ -1,3 +1,17 @@
+@font-face{
+  font-family: "Manrope";
+  src: url("/fuentes/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Archivo Black";
+  src: url("/fuentes/archivo-black.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root{
   --color-fondo: #f7f4ec;
   --color-fondo-suave: #fffdf8;
@@ -141,7 +155,7 @@ a{
 
 @media (max-width: 560px){
   :root{
-    --espaciado-seccion: 60px;
+    --espaciado-seccion: 48px;
   }
 
   .contenedor{
@@ -177,7 +191,7 @@ a{
 .enlace,
 .desplegable summary{
   display: inline-block;
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--color-acento);
   font-size: 15px;
   font-weight: 800;
@@ -223,5 +237,21 @@ a{
 @media (max-width: 640px){
   .titulo-seccion{
     font-size: 34px;
+  }
+}
+
+@media (max-width: 900px){
+  body::before{
+    position: absolute;
+    height: 100vh;
+    height: 100svh;
+  }
+}
+
+/* En pantallas táctiles el estado "hover" queda pegado después de tocar */
+@media (hover: none){
+  .hero__boton:hover,
+  .navbar__item-mobile:hover{
+    transform: none;
   }
 }

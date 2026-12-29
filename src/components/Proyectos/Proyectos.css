@@ -283,3 +283,60 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px){
+  .proyectos__contenedor{
+    gap: 20px;
+  }
+
+  .caso{
+    border-radius: 20px;
+  }
+
+  .caso__contenido,
+  .caso--destacado .caso__contenido{
+    gap: 12px;
+    padding: 20px 20px 10px;
+  }
+
+  .caso--destacado .caso__visual{
+    padding: 16px 16px 0;
+  }
+
+  .caso:not(.caso--celular, .caso--destacado) .caso__visual{
+    padding: 16px 0 16px 16px;
+  }
+
+  .caso--celular .caso__visual{
+    height: 270px;
+  }
+
+  .caso--destacado .caso__titulo{
+    font-size: 30px;
+  }
+
+  .caso--destacado .caso__resumen{
+    font-size: 18px;
+  }
+
+  .caso__datos{
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+
+  .caso__datos strong{
+    display: block;
+  }
+
+  .caso__acciones{
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+
+  .caso__link{
+    justify-content: center;
+    min-height: 48px;
+    font-size: 15px;
+  }
+}

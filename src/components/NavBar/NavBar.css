@@ -244,3 +244,70 @@
   background: rgba(223, 255, 57, 0.6);
   color: var(--color-tinta);
 }
+
+.navbar__boton-contacto{
+  display: none;
+}
+
+@media (max-width: 900px){
+  .navbar{
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: var(--color-fondo);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .navbar__marca{
+    min-height: 44px;
+  }
+
+  .navbar__boton-hamburguesa{
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    align-content: center;
+  }
+
+  .navbar__boton-contacto{
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--color-tinta);
+    color: var(--color-texto-invertido);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  /* El menú flota sobre la página para no mover el contenido al abrirse */
+  .navbar__menu-mobile{
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    margin-top: 8px;
+    max-height: none;
+    visibility: hidden;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+  }
+
+  .navbar__menu-mobile--abierto{
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    visibility: visible;
+    background: var(--color-superficie-fuerte);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .navbar__item-mobile,
+  .navbar__cv-mobile{
+    min-height: 50px;
+    font-size: 16px;
+  }
+}
