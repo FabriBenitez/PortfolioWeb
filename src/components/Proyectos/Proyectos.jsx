@@ -2,6 +2,7 @@ import "./Proyectos.css";
 
 const CASOS = [
   {
+    id: "pisando-ofertas",
     titulo: "Pisando Ofertas",
     estado: "Online",
     tipo: "Producto propio",
@@ -22,10 +23,13 @@ const CASOS = [
     alt: "Portada de Pisando Ofertas con el buscador, los talles y la oferta del día",
     formato: "escritorio",
     demo: "https://www.pisandoofertas.com.ar",
+    accion: "Ver sitio",
+    destacado: true,
     repo: "https://github.com/FabriBenitez/descZapatillas",
     fondo: "#c9e9e8",
   },
   {
+    id: "grizzly",
     titulo: "Grizzly",
     estado: "En desarrollo",
     tipo: "E-commerce",
@@ -44,6 +48,7 @@ const CASOS = [
     fondo: "#f3d9d0",
   },
   {
+    id: "lista-estudiante",
     titulo: "Lista Estudiante",
     estado: "Prototipo funcional",
     tipo: "Educación",
@@ -58,9 +63,12 @@ const CASOS = [
     imagen: "/Proyectos/lista-estudiante.webp",
     alt: "Pantalla de asistencia con alumnos de ejemplo marcados como presentes y ausentes",
     formato: "celular",
+    demo: "https://lista-estudiante.vercel.app",
+    accion: "Probar demo",
     fondo: "#d9e4fb",
   },
   {
+    id: "21k",
     titulo: "21K",
     estado: "En desarrollo",
     tipo: "App mobile",
@@ -96,19 +104,38 @@ const OTROS = [
 
 function Caso({ caso }) {
   const celular = caso.formato === "celular";
+  const captura = (
+    <img
+      className="caso__captura"
+      src={caso.imagen}
+      alt={caso.alt}
+      width={celular ? 560 : 1280}
+      height={celular ? 1120 : 800}
+      loading="lazy"
+      decoding="async"
+    />
+  );
 
   return (
-    <article className={`caso caso--${caso.formato}`} style={{ "--caso-fondo": caso.fondo }}>
+    <article
+      id={caso.id}
+      className={`caso caso--${caso.formato}${caso.destacado ? " caso--destacado" : ""}`}
+      style={{ "--caso-fondo": caso.fondo }}>
       <div className="caso__visual">
-        <img
-          className="caso__captura"
-          src={caso.imagen}
-          alt={caso.alt}
-          width={celular ? 560 : 1280}
-          height={celular ? 1120 : 800}
-          loading="lazy"
-          decoding="async"
-        />
+        {caso.demo ? (
+          <a
+            className="caso__enlace-captura"
+            href={caso.demo}
+            target="_blank"
+            rel="noreferrer"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
+            {captura}
+          </a>
+        ) : (
+          captura
+        )}
       </div>
 
       <div className="caso__contenido">
@@ -129,20 +156,7 @@ function Caso({ caso }) {
           </ul>
         ) : null}
 
-        <dl className="caso__detalle">
-          <div>
-            <dt>Problema</dt>
-            <dd>{caso.problema}</dd>
-          </div>
-          <div>
-            <dt>Solución</dt>
-            <dd>{caso.solucion}</dd>
-          </div>
-          <div>
-            <dt>Desafío</dt>
-            <dd>{caso.desafio}</dd>
-          </div>
-        </dl>
+        <p className="caso__problema">{caso.problema}</p>
 
         <p className="caso__stack">{caso.stack.join(" · ")}</p>
 
@@ -150,7 +164,7 @@ function Caso({ caso }) {
           <div className="caso__acciones">
             {caso.demo ? (
               <a className="caso__link caso__link--primario" href={caso.demo} target="_blank" rel="noreferrer">
-                Ver sitio
+                {caso.accion}
               </a>
             ) : null}
             {caso.repo ? (
@@ -166,6 +180,14 @@ function Caso({ caso }) {
             ) : null}
           </div>
         ) : null}
+
+        <details className="desplegable">
+          <summary>Cómo lo resolví</summary>
+          <p>{caso.solucion}</p>
+          <p>
+            <strong>Lo más difícil.</strong> {caso.desafio}
+          </p>
+        </details>
       </div>
     </article>
   );
@@ -176,10 +198,7 @@ export default function Proyectos() {
     <section id="proyectos" className="proyectos" aria-labelledby="proyectos-titulo">
       <div className="proyectos__contenedor">
         <header className="proyectos__encabezado">
-          <h2 id="proyectos-titulo" className="proyectos__titulo">Proyectos</h2>
-          <p className="proyectos__descripcion">
-            Qué problema había, cómo lo resolví y qué fue lo más difícil.
-          </p>
+          <h2 id="proyectos-titulo" className="titulo-seccion">Proyectos</h2>
         </header>
 
         {CASOS.map((caso) => (
@@ -192,7 +211,7 @@ export default function Proyectos() {
               <h3>{otro.titulo}</h3>
               <p>{otro.texto}</p>
               {otro.repo ? (
-                <a href={otro.repo} target="_blank" rel="noreferrer" aria-label={`Ver código de ${otro.titulo}`}>
+                <a className="enlace" href={otro.repo} target="_blank" rel="noreferrer" aria-label={`Ver código de ${otro.titulo}`}>
                   Ver código
                 </a>
               ) : null}

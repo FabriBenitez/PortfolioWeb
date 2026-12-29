@@ -1,0 +1,121 @@
+.sobre-mi{
+  padding: var(--section-y) 20px;
+  scroll-margin-top: 40px;
+}
+
+.sobre-mi__contenedor{
+  width: min(var(--container), 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.sobre-mi__presentacion{
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.sobre-mi__presentacion p{
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.sobre-mi__datos{
+  display: grid;
+  gap: 44px;
+}
+
+.sobre-mi__bloque h3{
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sobre-mi__bloque ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sobre-mi__tecnologias{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+
+.sobre-mi__tecnologias li{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sobre-mi__tecnologias img{
+  flex: none;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sobre-mi__otras{
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.sobre-mi__otras dt{
+  font-weight: 800;
+}
+
+.sobre-mi__otras dd{
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.sobre-mi__estudios{
+  display: grid;
+  gap: 14px;
+}
+
+.sobre-mi__estudios li{
+  display: grid;
+  gap: 2px;
+}
+
+.sobre-mi__estudios span,
+.sobre-mi__cursos span{
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.sobre-mi__cursos li{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+@media (max-width: 860px){
+  .sobre-mi__contenedor{
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px){
+  .sobre-mi{
+    padding: var(--section-y) 16px;
+  }
+
+  .sobre-mi__tecnologias{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

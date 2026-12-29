@@ -105,45 +105,6 @@
   color: var(--color-texto);
 }
 
-.hero__boton--simple{
-  background: transparent;
-  color: var(--color-secundario);
-}
-
-.hero__boton--simple:hover{
-  color: var(--color-texto);
-  background: rgba(255, 255, 255, 0.48);
-}
-
-.hero__resumen{
-  margin: 18px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--color-borde);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.hero__resumen-item{
-  display: grid;
-  gap: 4px;
-}
-
-.hero__resumen dt{
-  color: var(--color-suave);
-  font-size: 12px;
-  font-weight: 850;
-  text-transform: uppercase;
-}
-
-.hero__resumen dd{
-  margin: 0;
-  color: var(--color-texto);
-  font-size: 14px;
-  font-weight: 760;
-  line-height: 1.4;
-}
-
 .hero__perfil{
   position: relative;
   min-height: 540px;
@@ -151,7 +112,7 @@
   border-radius: 32px;
   overflow: hidden;
   display: grid;
-  grid-template-rows: 56px 1fr auto;
+  grid-template-rows: 0 1fr auto;
   gap: 18px;
   align-items: end;
   background:
@@ -164,22 +125,6 @@
   box-shadow: 0 24px 58px rgba(15, 23, 42, 0.1);
 }
 
-.hero__nombre-fondo{
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  top: 28px;
-  z-index: 0;
-  margin: 0;
-  color: rgba(7, 51, 63, 0.07);
-  font-family: var(--fuente-titulos);
-  font-size: 92px;
-  line-height: 0.9;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-}
 
 .hero__trazo{
   position: absolute;
@@ -294,24 +239,13 @@
     width: 100%;
   }
 
-  .hero__resumen{
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .hero__perfil{
     min-height: 430px;
     padding: 18px;
     border-radius: 26px;
-    grid-template-rows: 40px 1fr auto;
+    grid-template-rows: 0 1fr auto;
   }
 
-  .hero__nombre-fondo{
-    left: 16px;
-    right: 16px;
-    top: 20px;
-    font-size: 58px;
-  }
 
   .hero__trazo{
     right: -70px;
@@ -325,4 +259,13 @@
     border-width: 6px;
     border-radius: 24px;
   }
+}
+
+.hero__panel-accion{
+  display: block;
+  margin-top: 6px;
+  color: var(--color-acento);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

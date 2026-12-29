@@ -238,3 +238,9 @@
     white-space: nowrap;
   }
 }
+
+.navbar__enlace[aria-current],
+.navbar__item-mobile[aria-current]{
+  background: rgba(223, 255, 57, 0.6);
+  color: var(--color-tinta);
+}

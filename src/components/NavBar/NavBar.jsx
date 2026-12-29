@@ -1,17 +1,44 @@
 import { useEffect, useState } from "react";
 import "./NavBar.css";
 
+const SECCIONES = [
+  { id: "proyectos", nombre: "Proyectos" },
+  { id: "servicios", nombre: "Servicios" },
+  { id: "sobre-mi", nombre: "Sobre mí" },
+  { id: "contacto", nombre: "Contacto" },
+];
+
+const CV = "/CV/CV Benitez Marcelo Fabricio.pdf";
+
 export default function Navbar() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [actual, setActual] = useState("");
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 860 && menuAbierto) setMenuAbierto(false);
+      if (window.innerWidth > 860) setMenuAbierto(false);
     };
 
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [menuAbierto]);
+  }, []);
+
+  // Marca en el menú la sección que se está viendo.
+  useEffect(() => {
+    const onScroll = () => {
+      const limite = window.innerHeight * 0.4;
+      const alFinal =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const visibles = SECCIONES.filter(
+        ({ id }) => document.getElementById(id)?.getBoundingClientRect().top <= limite,
+      );
+      setActual(alFinal ? "contacto" : (visibles.at(-1)?.id ?? ""));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const cerrarMenu = () => setMenuAbierto(false);
 
@@ -24,15 +51,21 @@ export default function Navbar() {
         </a>
 
         <ul className="navbar__lista-enlaces">
-          <li><a className="navbar__enlace" href="#proyectos">Proyectos</a></li>
-          <li><a className="navbar__enlace" href="#acerca">Sobre mí</a></li>
-          <li><a className="navbar__enlace" href="#tecnologias">Habilidades</a></li>
-          <li><a className="navbar__enlace" href="#certificados">Formación</a></li>
-          <li><a className="navbar__enlace" href="#contacto">Contacto</a></li>
+          {SECCIONES.map(({ id, nombre }) => (
+            <li key={id}>
+              <a
+                className="navbar__enlace"
+                href={`#${id}`}
+                aria-current={actual === id ? "true" : undefined}
+              >
+                {nombre}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="navbar__acciones">
-          <a className="navbar__boton-cv" href="/CV/CV Benitez Marcelo Fabricio.pdf" download>
+          <a className="navbar__boton-cv" href={CV} download>
             Descargar CV
           </a>
 
@@ -55,14 +88,21 @@ export default function Navbar() {
       <div
         id="navbar-menu-mobile"
         className={`navbar__menu-mobile ${menuAbierto ? "navbar__menu-mobile--abierto" : ""}`}
+        inert={!menuAbierto}
       >
-        <a className="navbar__item-mobile" href="#proyectos" onClick={cerrarMenu}>Proyectos</a>
-        <a className="navbar__item-mobile" href="#acerca" onClick={cerrarMenu}>Sobre mí</a>
-        <a className="navbar__item-mobile" href="#tecnologias" onClick={cerrarMenu}>Habilidades</a>
-        <a className="navbar__item-mobile" href="#certificados" onClick={cerrarMenu}>Formación</a>
-        <a className="navbar__item-mobile" href="#contacto" onClick={cerrarMenu}>Contacto</a>
+        {SECCIONES.map(({ id, nombre }) => (
+          <a
+            key={id}
+            className="navbar__item-mobile"
+            href={`#${id}`}
+            aria-current={actual === id ? "true" : undefined}
+            onClick={cerrarMenu}
+          >
+            {nombre}
+          </a>
+        ))}
 
-        <a className="navbar__cv-mobile" href="/CV/CV Benitez Marcelo Fabricio.pdf" download onClick={cerrarMenu}>
+        <a className="navbar__cv-mobile" href={CV} download onClick={cerrarMenu}>
           Descargar CV
         </a>
       </div>
