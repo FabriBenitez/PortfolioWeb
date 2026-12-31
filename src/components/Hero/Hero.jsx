@@ -1,7 +1,6 @@
 import "./Hero.css";
 import FotoPerfil from "../../assets/foto-perfil.webp";
-
-const CV = "/CV/CV Benitez Marcelo Fabricio.pdf";
+import FotoPerfilChica from "../../assets/foto-perfil-320.webp";
 
 export default function Hero() {
   return (
@@ -20,9 +19,8 @@ export default function Hero() {
           </p>
 
           <p className="hero__descripcion">
-            Tiendas online, paneles de gestión y herramientas internas. Me ocupo
-            de todo el recorrido: entender el problema, diseñar la solución,
-            programarla y dejarla funcionando.
+            Tiendas online, paneles de gestión y herramientas internas, desde la
+            idea hasta que quedan funcionando.
           </p>
 
           <div className="hero__acciones">
@@ -32,18 +30,16 @@ export default function Hero() {
             <a className="hero__boton hero__boton--fantasma" href="#contacto">
               Hablemos
             </a>
-            <a className="hero__boton hero__boton--simple" href={CV} download>
-              Descargar CV
-            </a>
           </div>
         </div>
 
         <aside className="hero__perfil" aria-label="Perfil de Fabricio">
-          <p className="hero__nombre-fondo" aria-hidden="true">FABRICIO</p>
           <span className="hero__trazo" aria-hidden="true" />
           <div className="hero__foto-card">
             <img
               src={FotoPerfil}
+              srcSet={`${FotoPerfilChica} 320w, ${FotoPerfil} 800w`}
+              sizes="(max-width: 640px) 96px, 330px"
               width="800"
               height="1000"
               alt="Fabricio Benítez"
@@ -59,8 +55,8 @@ export default function Hero() {
           >
             <span className="hero__panel-label">Online ahora</span>
             <p>
-              <strong>Pisando Ofertas</strong>, mi comparador de zapatillas:
-              reúne ofertas de 23 tiendas argentinas.
+              <strong>Pisando Ofertas</strong>, mi comparador de zapatillas.
+              <span className="hero__panel-accion">Ver sitio</span>
             </p>
           </a>
         </aside>

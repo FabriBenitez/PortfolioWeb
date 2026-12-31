@@ -33,47 +33,114 @@
   line-height: 1.65;
 }
 
-.contacto__canales{
-  list-style: none;
+.contacto__panel{
   display: grid;
-  gap: 12px;
+  gap: 18px;
+}
+
+.contacto__motivos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
   margin: 0;
   padding: 0;
+  border: 0;
 }
 
-.contacto__canales a{
-  display: grid;
-  gap: 3px;
-  padding: 17px 20px;
-  border: 1px solid rgba(249, 255, 244, 0.24);
-  border-radius: 16px;
-  text-decoration: none;
-  transition: background 160ms ease;
-}
-
-.contacto__canales a:hover{
-  background: rgba(249, 255, 244, 0.1);
-}
-
-.contacto__canales li:first-child a{
-  border-color: var(--color-lima);
-  background: var(--color-lima);
-  color: var(--color-tinta-profunda);
-}
-
-.contacto__canales li:first-child a:hover{
-  background: #e9ff74;
-}
-
-.contacto__nombre{
+.contacto__motivos legend{
+  margin-bottom: 10px;
+  padding: 0;
   font-size: 18px;
   font-weight: 800;
 }
 
-.contacto__valor{
+.contacto__motivo{
+  position: relative;
+  cursor: pointer;
+}
+
+.contacto__motivo input{
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contacto__motivo span{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(249, 255, 244, 0.36);
+  border-radius: 999px;
   font-size: 15px;
+  font-weight: 700;
+  transition: background 160ms ease;
+}
+
+.contacto__motivo:hover span{
+  background: rgba(249, 255, 244, 0.1);
+}
+
+.contacto__motivo input:checked + span{
+  border-color: var(--color-texto-invertido);
+  background: var(--color-texto-invertido);
+  color: var(--color-tinta-profunda);
+}
+
+.contacto__motivo input:focus-visible + span{
+  outline: 3px solid var(--color-lima);
+  outline-offset: 3px;
+}
+
+.contacto__mensaje{
+  min-height: 152px;
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 4px 18px 18px 18px;
+  background: rgba(249, 255, 244, 0.1);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.contacto__enviar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  border-radius: 999px;
+  background: var(--color-lima);
+  color: var(--color-tinta-profunda);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.contacto__enviar:hover{
+  background: #e9ff74;
+}
+
+.contacto__otros{
+  margin: 0;
+  color: rgba(249, 255, 244, 0.8);
+  font-size: 15px;
+}
+
+.contacto__otros a{
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--color-texto-invertido);
+  font-weight: 700;
+}
+
+.contacto__direccion{
+  display: block;
   overflow-wrap: anywhere;
-  opacity: 0.85;
 }
 
 @media (max-width: 860px){
@@ -96,5 +163,31 @@
 
   .contacto__titulo{
     font-size: 31px;
+  }
+}
+
+@media (max-width: 560px){
+  .contacto__contenedor{
+    gap: 24px;
+    padding: 28px 16px;
+  }
+
+  .contacto__descripcion{
+    margin-top: 12px;
+  }
+
+  .contacto__motivos{
+    display: grid;
+  }
+
+  .contacto__motivo span{
+    display: flex;
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .contacto__mensaje{
+    min-height: 0;
   }
 }

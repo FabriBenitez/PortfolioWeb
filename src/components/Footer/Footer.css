@@ -54,3 +54,14 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 900px){
+  .footer__links{
+    margin-left: -10px;
+  }
+
+  .footer__link{
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
